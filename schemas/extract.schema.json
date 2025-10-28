@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "doc": {
+      "type": "object",
+      "properties": {
+        "company": { "type": "string" },
+        "ticker": { "type": "string" },
+        "filingType": { "type": "string", "const": "8-K" }
+      },
+      "required": ["company", "ticker", "filingType"]
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string" },
+        "asOf": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "required": ["kind", "asOf", "summary"]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": { "type": "string" },
+          "snippet": { "type": "string" },
+          "chunkId": { "type": "string" },
+          "start": { "type": "number" },
+          "end": { "type": "number" }
+        },
+        "required": ["field", "snippet"]
+      }
+    }
+  },
+  "required": ["doc", "event", "evidence"]
+}
